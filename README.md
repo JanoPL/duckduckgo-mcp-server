@@ -171,7 +171,7 @@ uv run python -m pytest src/duckduckgo_mcp_server/ -v
 uv run python -m pytest src/duckduckgo_mcp_server/test_server.py -v
 
 # Run only e2e tests
-uv run python -m pytest src/duckduckgo_mcp_server/test_e2e.py -v
+uv run python -m pytest src/duckduckgo_mcp_server/test_integration.py -v
 ```
 
 ## Available Tools
