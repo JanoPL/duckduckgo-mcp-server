@@ -13,13 +13,13 @@ from starlette.routing import Route as StarletteRoute
 import duckduckgo_mcp_server.server
 
 from duckduckgo_mcp_server.server import (
-    RateLimiter,
-    DuckDuckGoSearcher,
-    SafeSearchMode,
-    SearchResult,
     SUPPORTED_FETCH_BACKENDS,
     WebContentFetcher,
 )
+
+from duckduckgo_mcp_server.models.schemas import SearchResult, SafeSearchMode
+from duckduckgo_mcp_server.core.limiter import RateLimiter
+from duckduckgo_mcp_server.tools.searcher import DuckDuckGoSearcher
 
 try:
     import curl_cffi  # noqa: F401
