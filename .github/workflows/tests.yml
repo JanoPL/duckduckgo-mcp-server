@@ -1,0 +1,24 @@
+name: Tests
+on:
+  push:
+    branches: [dev]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v6
+
+      ## Setup version v8.2.0
+      - uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39
+
+      - run: uv python install ${{ matrix.python-version }}
+
+      - run: uv sync
+
+      - run: uv run python -m pytest tests/ -v
