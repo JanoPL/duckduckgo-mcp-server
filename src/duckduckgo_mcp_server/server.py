@@ -80,6 +80,9 @@ async def fetch_content(
     """
     return await fetcher.fetch_and_parse(url, ctx, start_index, max_length, backend=backend)
 
+@mcp.custom_route("/health", methods=["GET"])
+async def health_check(request):
+    return JSONResponse({"status": "healthy", "service": "mcp-server"})
 
 def main():
     global fetcher
