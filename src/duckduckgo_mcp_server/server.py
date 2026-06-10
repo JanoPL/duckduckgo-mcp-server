@@ -13,6 +13,10 @@ from duckduckgo_mcp_server.tools.fetcher import WebContentFetcher
 from duckduckgo_mcp_server.tools.searcher import DuckDuckGoSearcher
 from duckduckgo_mcp_server.utils.constants import SUPPORTED_FETCH_BACKENDS
 
+## --- Setup Logger ---
+from duckduckgo_mcp_server.utils.logger import setup_logging
+setup_logging()
+
 # Initialize FastMCP server
 mcp = FastMCP("ddg-search")
 

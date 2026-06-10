@@ -8,6 +8,10 @@ from duckduckgo_mcp_server.utils.helpers import is_cloudflare_challenge_body
 from duckduckgo_mcp_server.utils.constants import SUPPORTED_FETCH_BACKENDS
 from duckduckgo_mcp_server.core.limiter import RateLimiter
 
+## --- Logger ---
+from duckduckgo_mcp_server.utils.logger import get_logger
+logger = get_logger(__name__)
+
 class WebContentFetcher:
     def __init__(self, backend: str = "httpx"):
         """
@@ -153,9 +157,11 @@ class WebContentFetcher:
 
         except httpx.TimeoutException:
             await ctx.error(f"Request timed out for URL: {url}")
+            logger.warning(f"Timeout fetching URL: {url}")
             return "Error: The request timed out while trying to fetch the webpage."
         except httpx.HTTPError as e:
             await ctx.error(f"HTTP error occurred while fetching {url}: {str(e)}")
+            logger.error(f"HTTP error during fetch: {e}")
             return f"Error: Could not access the webpage ({str(e)})"
         except RuntimeError as e:
             # Raised when curl backend is requested but curl_cffi isn't installed.

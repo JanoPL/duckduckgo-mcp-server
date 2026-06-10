@@ -1,6 +1,4 @@
 import urllib.parse
-import traceback
-import sys
 import httpx
 from typing import List
 from bs4 import BeautifulSoup
@@ -8,6 +6,10 @@ from mcp.server.fastmcp import Context
 
 from duckduckgo_mcp_server.models.schemas import SafeSearchMode, SearchResult
 from duckduckgo_mcp_server.core.limiter import RateLimiter
+
+## --- Logger ---
+from duckduckgo_mcp_server.utils.logger import get_logger
+logger = get_logger(__name__)
 
 class DuckDuckGoSearcher:
     BASE_URL = "https://html.duckduckgo.com/html"
@@ -131,5 +133,5 @@ class DuckDuckGoSearcher:
             return []
         except Exception as e:
             await ctx.error(f"Unexpected error during search: {str(e)}")
-            traceback.print_exc(file=sys.stderr)
+            logger.exception("Unexpected error during DuckDuckGo search")
             return []
